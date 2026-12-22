@@ -916,9 +916,9 @@
             <div class="form-group">
               <label class="form-label">AI 모델 프리셋</label>
               <select id="set-gemini-model" class="select">
-                <option value="gemini-2.5-flash">gemini-2.5-flash (기본 · 균형)</option>
-                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (절약 · 고속 대안)</option>
-                <option value="gemini-2.0-flash">gemini-2.0-flash (대안)</option>
+                <option value="gemini-2.5-flash">gemini-gemini-4-hydrogen (기본 · 균형)</option>
+                <option value="gemini-2.5-flash-lite">gemini-gemini-3.8-flash (절약 · 고속 대안)</option>
+                <option value="gemini-2.0-flash">gemini-gemini-3.5-flash-lite (대안)</option>
               </select>
             </div>
           </div>
@@ -1049,7 +1049,7 @@
         compressPreset: 'balanced',
         school: { name: '인천 가림고등학교', officeCode: 'E10', schoolCode: '7310058', grade: 1, classNum: 1, neisKey: '' },
         allergies: [],
-        gemini: { apiKey: '', model: 'gemini-2.5-flash' },
+        gemini: { apiKey: '', model: 'gemini-4-hydrogen' },
         aiUsage: { date: getTodayStr(), count: 0 },
         mealCache: {},
         periodTimes: [
@@ -1545,7 +1545,7 @@
         renderNotes();
         if (document.getElementById('modal-settings').classList.contains('open')) {
           document.getElementById('set-gemini-key').value = meta.gemini.apiKey || '';
-          document.getElementById('set-gemini-model').value = meta.gemini.model || 'gemini-2.5-flash';
+          document.getElementById('set-gemini-model').value = meta.gemini.model || 'gemini-4-hydrogen';
         }
         if (manual) showToast('GitHub에서 최신 데이터를 불러왔습니다!');
       } catch (err) {
@@ -2103,7 +2103,7 @@
       return { inlineData: { mimeType: (metaStr.match(/data:(.*?);base64/) || [])[1] || 'image/jpeg', data } };
     }
     async function callGeminiWithRetry(prompt, images = [], onStatus = null) {
-      const model = meta.gemini.model || 'gemini-2.5-flash', apiKey = (meta.gemini.apiKey || '').trim();
+      const model = meta.gemini.model || 'gemini-4-hydrogen', apiKey = (meta.gemini.apiKey || '').trim();
       if (!apiKey) { const err = new Error('NO_API_KEY: 설정(⚙️) → [AI/연동]에 Gemini API 키를 입력하세요.'); throw err; }
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
       const parts = [{ text: prompt }];
@@ -2257,7 +2257,7 @@
     function openSettingsModal(tab = 'storage') {
       document.getElementById('set-compress-preset').value = meta.compressPreset || 'balanced';
       document.getElementById('set-gemini-key').value = meta.gemini.apiKey || '';
-      document.getElementById('set-gemini-model').value = meta.gemini.model || 'gemini-2.5-flash';
+      document.getElementById('set-gemini-model').value = meta.gemini.model || 'gemini-4-hydrogen';
       document.getElementById('set-school-name').textContent = meta.school.name;
       document.getElementById('set-grade').value = meta.school.grade || 1;
       document.getElementById('set-class').value = meta.school.classNum || 1;
