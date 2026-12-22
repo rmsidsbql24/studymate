@@ -916,9 +916,9 @@
             <div class="form-group">
               <label class="form-label">AI 모델 프리셋</label>
               <select id="set-gemini-model" class="select">
-                <option value="gemini-2.5-flash">gemini-gemini-4-hydrogen (기본 · 균형)</option>
-                <option value="gemini-2.5-flash-lite">gemini-gemini-3.8-flash (절약 · 고속 대안)</option>
-                <option value="gemini-2.0-flash">gemini-gemini-3.5-flash-lite (대안)</option>
+                <option value="gemini-4-hydrogen">gemini-4-hydrogen (기본 · 균형)</option>
+                <option value="gemini-3.8-flash">gemini-3.8-flash (절약 · 고속 대안)</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (경량 대안)</option>
               </select>
             </div>
           </div>
@@ -984,7 +984,7 @@
     const DAYS = ['월', '화', '수', '목', '금'];
     const NOTE_SUBJECTS = ['국어', '수학', '영어', '사회·역사', '과학', '기타'];
     const NOTE_REASONS = ['개념 부족', '계산·부호 실수', '문제 해석 오류', '시간 부족', '찍음·감으로 품', '암기 누락'];
-    const AI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+    const AI_MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
     const GH_CONFIG_KEY = 'reset_gh_sync_config';
     const GH_DATA_PATH = 'reset_data.json';
 
@@ -1307,7 +1307,12 @@
     async function initDBAndLoad() {
       await openDB();
       const savedMeta = await idbGet('meta', 'appMeta');
-      if (savedMeta && savedMeta.value) meta = { ...getDefaultMeta(), ...savedMeta.value };
+      if (savedMeta && savedMeta.value) {
+        meta = { ...getDefaultMeta(), ...savedMeta.value };
+        if (!meta.gemini || !AI_MODELS.includes(meta.gemini.model)) {
+          meta.gemini = { ...(meta.gemini || {}), model: 'gemini-4-hydrogen' };
+        }
+      }
       else await saveMeta(true);
 
       notes = await idbGetAll('notes');
